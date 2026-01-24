@@ -112,7 +112,7 @@ const SearchForm = ({ onSearch, loading }) =>
   return (
     <form onSubmit={handleSubmit} className="bg-white p-6 rounded-2xl shadow-lg border border-slate-100 flex flex-wrap gap-4 items-end">
       {/* Origin */}
-      <div className="flex flex-col flex-1 min-w-40">
+      <div className="flex flex-col lg:flex-row flex-1 min-w-40">
         <label className="text-xs font-semibold text-slate-500 mb-1 uppercase">From</label>
         <input name="origin" value={formData.origin} onChange={handleInputChange} placeholder="City or airport (e.g. London, JFK)" disabled={loading} className={`w-full border-2 rounded-xl px-4 py-2.5 ${errors.origin ? "border-red-500" : "border-slate-200 focus:border-indigo-500"}`} />
         {
