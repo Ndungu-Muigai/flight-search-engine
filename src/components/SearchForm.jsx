@@ -135,7 +135,7 @@ const SearchForm = ({ onSearch, loading }) =>
       </div>
 
       {/* Departure */}
-      <div className="flex flex-col min-w-40">
+      <div className="flex flex-col flex-1 min-w-40">
         <label className="text-xs font-semibold text-slate-500 mb-1 uppercase">Departure</label>
         <input type="date" name="departureDate" min={getMinDate()} value={formData.departureDate} onChange={handleInputChange} disabled={loading} className={`w-full border-2 ${errors.departureDate ? "border-red-500"  : "border-slate-200 focus:border-indigo-500"} rounded-xl px-4 py-2.5`} />
         {errors.departureDate && <p className="text-xs text-red-500 mt-1">{errors.departureDate}</p>}
