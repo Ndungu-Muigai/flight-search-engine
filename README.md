@@ -2,14 +2,18 @@
 
 A modern, responsive flight search application built with React and integrated with the Sky-Scrapper API.
 
-## Features
+## Description
 
-- 🛫 Search flights by origin, destination, and date
-- ✈️ View detailed flight information including airlines, prices, and duration
-- 🔍 Filter results by price, stops, and airlines
-- 📊 Price trend visualization with interactive charts
-- 📱 Fully responsive design for mobile and desktop
-- 🎨 Beautiful, modern UI with smooth animations
+SkyJourney is a React-based web application that allows users to search for flights, compare prices, and visualize price trends. The application features a clean, responsive UI with filtering capabilities and interactive charts for price analysis.
+
+## Technologies Used
+
+- **React 19** - UI library
+- **Vite** - Build tool and dev server
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Recharts** - Charting library
+- **Lucide React** - Icon library
+- **date-fns** - Date manipulation
 
 ## API Integration
 
