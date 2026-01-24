@@ -1,16 +1,151 @@
-# React + Vite
+# SkyJourney - Flight Search Engine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, responsive flight search application built with React and integrated with the Sky-Scrapper API.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🛫 Search flights by origin, destination, and date
+- ✈️ View detailed flight information including airlines, prices, and duration
+- 🔍 Filter results by price, stops, and airlines
+- 📊 Price trend visualization with interactive charts
+- 📱 Fully responsive design for mobile and desktop
+- 🎨 Beautiful, modern UI with smooth animations
 
-## React Compiler
+## API Integration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+This application uses the Sky-Scrapper API for real-time flight data. To use the API functionality, you need to configure your API credentials.
 
-## Expanding the ESLint configuration
+### Getting Your API Key
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Visit [Sky-Scrapper API on RapidAPI](https://rapidapi.com/tipsters/api/skyscanner-api)
+2. Click "Subscribe to Test" to get your API key (free tier available)
+3. Copy your API key from the API console
+
+### Configuration
+
+1. Copy the example environment file:
+   ```bash
+   cp .env.example .env.local
+   ```
+
+2. Edit `.env.local` and add your API key:
+   ```env
+   VITE_RAPIDAPI_KEY=your_rapidapi_key_here
+   ```
+
+3. The application will automatically use your API credentials
+
+### Environment Variables
+
+| Variable | Description | Required |
+|----------|-------------|----------|
+| `VITE_RAPIDAPI_KEY` | Your RapidAPI key for Sky-Scrapper | Yes |
+| `VITE_API_BASE_URL` | API base URL (defaults to Sky-Scrapper) | No |
+| `VITE_API_HOST` | API host (defaults to skyscanner-api.p.rapidapi.com) | No |
+| `VITE_APP_TITLE` | Application title | No |
+| `VITE_DEFAULT_CURRENCY` | Default currency for prices | No |
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd flight-search-engine
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up your API key (see above)
+
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+
+5. Open [http://localhost:5173](http://localhost:5173) in your browser
+
+### Build for Production
+
+```bash
+npm run build
+```
+
+## Project Structure
+
+```
+flight-search-engine/
+├── src/
+│   ├── components/
+│   │   ├── FlightCard.jsx    # Individual flight display card
+│   │   ├── FlightList.jsx    # Flight results list
+│   │   ├── Filters.jsx       # Filter sidebar
+│   │   ├── PriceChart.jsx    # Price trend chart
+│   │   ├── SearchForm.jsx    # Search input form
+│   │   └── Skeleton.jsx      # Loading skeleton components
+│   ├── services/
+│   │   └── api.js            # Sky-Scrapper API integration
+│   ├── data/
+│   │   └── mockFlights.js    # Mock data for development
+│   ├── App.jsx               # Main application component
+│   ├── App.css               # Global styles
+│   └── main.jsx              # Application entry point
+├── public/                   # Static assets
+├── .env.example              # Environment variable template
+├── .env.local                # Local environment variables (gitignored)
+├── .gitignore
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## API Endpoints Used
+
+The application uses the Sky-Scrapper API v3 live search endpoints:
+
+- **POST** `/flights/live/search/create` - Create a new flight search
+- **POST** `/flights/live/search/poll` - Poll for updated prices
+- **GET** `/places/autocomplete` - Get airport/city suggestions
+
+## Tech Stack
+
+- **React 19** - UI library
+- **Vite** - Build tool and dev server
+- **Tailwind CSS 4** - Utility-first CSS framework
+- **Recharts** - Charting library
+- **Lucide React** - Icon library
+- **date-fns** - Date manipulation
+
+## Development
+
+### Running Tests
+
+```bash
+npm run test
+```
+
+### Linting
+
+```bash
+npm run lint
+```
+
+## License
+
+MIT License - feel free to use this project for learning and development purposes.
+
+## Acknowledgments
+
+- [Sky-Scrapper API](https://skyscanner-api.p.rapidapi.com/) for providing flight data
+- [RapidAPI](https://rapidapi.com/) for API hosting and management
+
