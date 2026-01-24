@@ -69,6 +69,11 @@ const SearchForm = ({ onSearch, loading }) =>
     }
 
     setErrors(newErrors)
+
+    setTimeout(() => 
+    {
+      setErrors({})  
+    }, 3000);
     return Object.keys(newErrors).length === 0
   }
 
