@@ -121,6 +121,7 @@ export const transformFlightData = (apiResponse) =>
 {
   const offers = apiResponse?.data || []
   const dictionaries = apiResponse?.dictionaries || {}
+  const locations = dictionaries.locations || {}
 
   return offers.map((offer, idx) => 
   {
@@ -132,20 +133,87 @@ export const transformFlightData = (apiResponse) =>
 
     const carrierCode = first.carrierCode
     const airline = dictionaries.carriers?.[carrierCode] || carrierCode
+
+    // Build detailed segments info
+    const detailedSegments = segments.map((segment, sIdx) => {
+      const nextSegment = segments[sIdx + 1]
+      const carrierName = dictionaries.carriers?.[segment.carrierCode] || segment.carrierCode
+      const aircraftName = dictionaries.aircraft?.[segment.aircraft?.code] || segment.aircraft?.code || "Unknown"
+
+      return {
+        ...segment,
+        carrierName,
+        aircraftName,
+        // Calculate layover if not last segment
+        layover: nextSegment ? {
+          airport: nextSegment.departure.iataCode,
+          city: locations[nextSegment.departure.iataCode]?.cityCode || nextSegment.departure.iataCode,
+          duration: calculateDuration(segment.arrival.at, nextSegment.departure.at)
+        } : null
+      }
+    })
+
+    // Get amenities from first segment
+    const amenities = offer.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.amenities || []
+    const brandedFare = offer.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.brandedFareLabel || ""
+    const cabinClass = offer.travelerPricings?.[0]?.fareDetailsBySegment?.[0]?.cabin || ""
+
     return {
       id: offer.id || idx,
       airline,
+      carrierCode,
       price: Math.round(offer.price.total),
       currency: offer.price.currency,
+      basePrice: Math.round(offer.price.base),
       stops: segments.length - 1,
       departureTime: first.departure.at.slice(11, 16),
       arrivalTime: last.arrival.at.slice(11, 16),
+      fullDepartureDate: formatDate(first.departure.at),
+      fullArrivalDate: formatDate(last.arrival.at),
+      departureAirport: first.departure.iataCode,
+      departureTerminal: first.departure.terminal || "-",
+      arrivalAirport: last.arrival.iataCode,
+      arrivalTerminal: last.arrival.terminal || "-",
       duration: itinerary.duration.replace("PT", "").toLowerCase(),
       originAirport: first.departure.iataCode,
       destinationAirport: last.arrival.iataCode,
-      segments
+      segments: detailedSegments,
+      bookableSeats: offer.numberOfBookableSeats,
+      cabinClass,
+      brandedFare,
+      amenities,
+      lastTicketingDate: offer.lastTicketingDate,
+      validatingAirline: offer.validatingAirlineCodes?.[0] || carrierCode
     }
   })
+}
+
+/* Helper function to calculate duration between two ISO dates */
+const calculateDuration = (arrivalISO, departureISO) => 
+{
+  const arrival = new Date(arrivalISO)
+  const departure = new Date(departureISO)
+  const diffMs = departure - arrival
+  
+  const hours = Math.floor(diffMs / (1000 * 60 * 60))
+  const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60))
+  
+  return `${hours}h ${minutes}m`
+}
+
+/* Helper function to format ISO date to readable format */
+const formatDate = (isoString) => 
+{
+  const date = new Date(isoString)
+  const options = { 
+    weekday: "short", 
+    month: "short", 
+    day: "numeric", 
+    hour: "numeric", 
+    minute: "2-digit",
+    hour12: true 
+  }
+  return date.toLocaleDateString("en-US", options)
 }
 
 /* City and airport autocomplete */
