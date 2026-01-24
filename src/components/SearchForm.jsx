@@ -141,7 +141,7 @@ const SearchForm = ({ onSearch, loading }) =>
         {errors.departureDate && <p className="text-xs text-red-500 mt-1">{errors.departureDate}</p>}
       </div>
 
-      <button type="submit" disabled={loading} className="ml-auto px-8 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold disabled:bg-slate-400 w-full md:w-auto hover:bg-indigo-700 transition-colors">
+      <button type="submit" disabled={loading} className="ml-auto p-3 rounded-xl bg-indigo-600 text-white font-semibold disabled:bg-slate-400 w-full md:w-auto hover:bg-indigo-700 transition-colors">
         {
           loading 
           ? 
