@@ -1,4 +1,6 @@
 const AMADEUS_BASE_URL = "https://test.api.amadeus.com"
+const CLIENT_ID = import.meta.env.VITE_AMADEUS_CLIENT_ID
+const CLIENT_SECRET = import.meta.env.VITE_AMADEUS_CLIENT_SECRET
 
 let accessToken = null
 
@@ -10,8 +12,8 @@ const getAccessToken = async () =>
   const body = new URLSearchParams(
   {
     grant_type: "client_credentials",
-    client_id: import.meta.env.VITE_AMADEUS_API_KEY,
-    client_secret: import.meta.env.VITE_AMADEUS_API_SECRET
+    client_id: CLIENT_ID,
+    client_secret: CLIENT_SECRET
   })
 
   const res = await fetch(`${AMADEUS_BASE_URL}/v1/security/oauth2/token`, 
@@ -51,8 +53,8 @@ export const resolveCityToIATA = async keyword =>
   {
     keyword,
     subType: "CITY,AIRPORT",
-    page: 1,
-    size: 1
+    "page[limit]": 1,
+    "page[offset]": 0
   })
 
   const res = await fetch(`${AMADEUS_BASE_URL}/v1/reference-data/locations?${params}`, 
