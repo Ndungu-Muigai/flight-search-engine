@@ -1,6 +1,6 @@
 # SkyJourney - Flight Search Engine
 
-A modern, responsive flight search application built with React and integrated with the Sky-Scrapper API.
+A modern, responsive flight search application built with React and integrated with the Amadeus API.
 
 ## Description
 
@@ -17,37 +17,40 @@ SkyJourney is a React-based web application that allows users to search for flig
 
 ## API Integration
 
-This application uses the Sky-Scrapper API for real-time flight data. To use the API functionality, you need to configure your API credentials.
+This application uses the Amadeus API for real-time flight data. To use the API functionality, you need to configure your Amadeus API credentials.
 
-### Getting Your API Key
+### Getting Your API Credentials
 
-1. Visit [Sky-Scrapper API on RapidAPI](https://rapidapi.com/tipsters/api/skyscanner-api)
-2. Click "Subscribe to Test" to get your API key (free tier available)
-3. Copy your API key from the API console
+1. Visit [Amadeus for Developers](https://developers.amadeus.com/)
+2. Sign in or create a new account
+3. Navigate to your Self-Service Workspace
+4. Create a new application and copy the **API Key** and **API Secret**
 
 ### Configuration
 
-1. Copy the example environment file:
+1. Create a `.env` file in the project root:
    ```bash
-   cp .env.example .env.local
+   touch .env
    ```
 
-2. Edit `.env.local` and add your API key:
+2. Edit `.env` and add your Amadeus credentials:
    ```env
-   VITE_RAPIDAPI_KEY=your_rapidapi_key_here
+   VITE_AMADEUS_BASE_URL=https://test.api.amadeus.com
+   VITE_AMADEUS_CLIENT_ID=your_amadeus_api_key
+   VITE_AMADEUS_CLIENT_SECRET=your_amadeus_api_secret
    ```
 
-3. The application will automatically use your API credentials
+3. The application will automatically authenticate with Amadeus using OAuth2
 
 ### Environment Variables
 
 | Variable | Description | Required |
 |----------|-------------|----------|
-| `VITE_RAPIDAPI_KEY` | Your RapidAPI key for Sky-Scrapper | Yes |
-| `VITE_API_BASE_URL` | API base URL (defaults to Sky-Scrapper) | No |
-| `VITE_API_HOST` | API host (defaults to skyscanner-api.p.rapidapi.com) | No |
+| `VITE_AMADEUS_BASE_URL` | Amadeus API base URL (use test.api.amadeus.com for testing) | Yes |
+| `VITE_AMADEUS_CLIENT_ID` | Your Amadeus API Key | Yes |
+| `VITE_AMADEUS_CLIENT_SECRET` | Your Amadeus API Secret | Yes |
 | `VITE_APP_TITLE` | Application title | No |
-| `VITE_DEFAULT_CURRENCY` | Default currency for prices | No |
+| `VITE_DEFAULT_CURRENCY` | Default currency for prices (default: USD) | No |
 
 ## Getting Started
 
@@ -84,42 +87,13 @@ This application uses the Sky-Scrapper API for real-time flight data. To use the
 npm run build
 ```
 
-## Project Structure
-
-```
-flight-search-engine/
-├── src/
-│   ├── components/
-│   │   ├── FlightCard.jsx    # Individual flight display card
-│   │   ├── FlightList.jsx    # Flight results list
-│   │   ├── Filters.jsx       # Filter sidebar
-│   │   ├── PriceChart.jsx    # Price trend chart
-│   │   ├── SearchForm.jsx    # Search input form
-│   │   └── Skeleton.jsx      # Loading skeleton components
-│   ├── services/
-│   │   └── api.js            # Sky-Scrapper API integration
-│   ├── data/
-│   │   └── mockFlights.js    # Mock data for development
-│   ├── App.jsx               # Main application component
-│   ├── App.css               # Global styles
-│   └── main.jsx              # Application entry point
-├── public/                   # Static assets
-├── .env.example              # Environment variable template
-├── .env.local                # Local environment variables (gitignored)
-├── .gitignore
-├── index.html
-├── package.json
-├── vite.config.js
-└── README.md
-```
-
 ## API Endpoints Used
 
-The application uses the Sky-Scrapper API v3 live search endpoints:
+The application uses the Amadeus API v2 endpoints:
 
-- **POST** `/flights/live/search/create` - Create a new flight search
-- **POST** `/flights/live/search/poll` - Poll for updated prices
-- **GET** `/places/autocomplete` - Get airport/city suggestions
+- **GET** `/v2/shopping/flight-offers` - Search for flight offers
+- **GET** `/v1/reference-data/locations` - Get airport/city suggestions (autocomplete)
+- **POST** `/v1/security/oauth2/token` - OAuth2 authentication
 
 ## Tech Stack
 
@@ -150,6 +124,5 @@ MIT License - feel free to use this project for learning and development purpose
 
 ## Acknowledgments
 
-- [Sky-Scrapper API](https://skyscanner-api.p.rapidapi.com/) for providing flight data
-- [RapidAPI](https://rapidapi.com/) for API hosting and management
+- [Amadeus for Developers](https://developers.amadeus.com/) for providing flight data API
 
